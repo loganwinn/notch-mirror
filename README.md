@@ -8,7 +8,7 @@ On a Mac without a notch, the click target sits in the center of the menu bar in
 
 1. Download `Notch.Mirror.zip` from the [latest release](../../releases/latest) and unzip it.
 2. Drag **Notch Mirror.app** into **Applications**.
-3. The first time, **right-click Notch Mirror.app → Open → Open**. (It isn't notarized by Apple, so a normal double-click shows a warning.)
+3. Open the app once. It isn't notarized by Apple, so macOS blocks it: go to **System Settings → Privacy & Security** and click **Open Anyway**. (On macOS 14 or earlier, **right-click Notch Mirror.app → Open → Open** instead.)
 4. Click the notch and allow camera access when macOS asks.
 
 Notch Mirror has no Dock icon or menu-bar icon, and it adds itself to your login items so it's there after a restart. You can turn that off in **System Settings → General → Login Items**.
