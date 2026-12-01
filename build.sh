@@ -3,9 +3,10 @@
 # Outside CI it also installs to ~/Applications and relaunches.
 set -euo pipefail
 cd "$(dirname "$0")"
-VERSION="${VERSION:-1.0.0}"
+VERSION="${VERSION:-1.1.0}"
 APP="build/Notch Mirror.app"
-rm -rf build && mkdir -p "$APP/Contents/MacOS"
+rm -rf build && mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
+cp Icon/AppIcon.icns "$APP/Contents/Resources/AppIcon.icns"
 for arch in arm64 x86_64; do
   swiftc -O -target "$arch-apple-macos14.0" main.swift -o "build/NotchMirror-$arch"
 done
@@ -15,6 +16,7 @@ cat > "$APP/Contents/Info.plist" <<PLIST
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0"><dict>
 <key>CFBundleIdentifier</key><string>com.loganwinn.notchmirror</string>
+<key>CFBundleIconFile</key><string>AppIcon</string>
 <key>CFBundleName</key><string>Notch Mirror</string>
 <key>CFBundleExecutable</key><string>NotchMirror</string>
 <key>CFBundlePackageType</key><string>APPL</string>
